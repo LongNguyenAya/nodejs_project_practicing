@@ -1,0 +1,30 @@
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">STT</th>
+      <th scope="col">Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">Created Day</th>
+      <th scope="col">Updated Day</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each products}}
+    <tr>
+      <th scope="row">{{sum @index 1}}</th>
+      <td>{{this.name}}</td>
+      <td>{{this.description}}</td>
+      <td>{{this.createdAt}}</td>
+      <td>{{this.updatedAt}}</td>
+      <td>
+        <a href="/products/{{this._id}}/edit" type="button" class="btn btn-link">Update</a>
+      </td>
+      <td>
+        <form method="POST" action="/products/{{this._id}}?_method=DELETE">
+            <button type="submit" class="btn btn-link">Delete</button>
+        </form> 
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
